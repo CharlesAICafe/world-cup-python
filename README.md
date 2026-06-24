@@ -2,7 +2,7 @@
 
 Code from the **World Cup 2026 + Python** Shorts series on [Charles AI Café](https://www.youtube.com/@CharlesAICafe).
 
-> New Short every Tuesday and Thursday until the Jul 19 final.
+> New Short every match day until the Jul 19 final. Learn it. Build it. Use it.
 
 ---
 
@@ -13,8 +13,10 @@ Code from the **World Cup 2026 + Python** Shorts series on [Charles AI Café](ht
 | WC-01 | Live scores in 5 lines | `wc_scores.py` | ✅ Live |
 | WC-02 | Streamlit scoreboard app | coming soon | ✅ Live |
 | WC-03 | Claude upset predictor | `wc_upset_predictor.py` | ✅ Live |
-| WC-04 | Jun 25 picks — Turkey, Japan | `wc_upset_predictor.py` | coming |
-| WC-05 | Japan vs Sweden breakdown | coming | coming |
+| WC-B1 | Scotland vs Brazil — live tracker | `portugal_tracker.py` | ✅ Live |
+| WC-B2 | Canada 6-0 — goal alerts | `portugal_tracker.py` | ✅ Live |
+| WC-B3 | Golden Boot race — pandas | coming soon | ✅ Live |
+| WC-B4 | King Ronaldo brace at 41 | `portugal_tracker.py` | ✅ Live |
 | More... | Every match day | | |
 
 ---
@@ -31,7 +33,7 @@ pip install -r requirements.txt
 
 # 3. Add your API keys
 cp .env.example .env
-# Edit .env — add FD_KEY and ANTHROPIC_API_KEY
+# Edit .env — add FD_KEY and at least one AI key
 ```
 
 ---
@@ -40,7 +42,7 @@ cp .env.example .env
 
 ### `wc_scores.py` — Live scores (WC-01)
 
-Free. No Anthropic key needed.
+Free. No AI key needed.
 
 ```bash
 python wc_scores.py
@@ -49,8 +51,8 @@ python wc_scores.py
 ```
 ⚽ WORLD CUP 2026 — LIVE SCORES
 =======================================================
-  Japan                4 – 0  Tunisia              [FT]
-  Netherlands          5 – 1  Sweden               [FT]
+  Portugal             5 – 0  Uzbekistan           [FT]
+  Canada               6 – 0  Qatar                [FT]
 =======================================================
 ```
 
@@ -58,46 +60,66 @@ python wc_scores.py
 
 ### `wc_upset_predictor.py` — Claude upset predictor (WC-03)
 
-Needs both API keys. Costs ~$0.01 per run (Claude API).
+Needs both `FD_KEY` and `ANTHROPIC_API_KEY`. Costs ~$0.01 per run.
 
 ```bash
-# Step 1 — before kickoff: fetch fixtures, ask Claude
+# Step 1 — before kickoff
 python wc_upset_predictor.py --predict
-```
 
-```
-Found 6 upcoming fixtures:
-  Scotland (rank 39) vs Brazil (rank 5)
-  Bosnia (rank 64) vs Qatar (rank 56)
-  Morocco (rank 14) vs Haiti (rank 83)
-
-Claude's picks:
-PICK 1: Scotland vs Brazil | Draw | 54% | Scotland's defensive shape can frustrate Brazil
-PICK 2: Bosnia vs Qatar    | Upset| 61% | Bosnia's European quality edges Qatar
-PICK 3: Morocco vs Haiti   | Win  | 74% | Morocco's pace too much for Haiti
-```
-
-```bash
-# Step 2 — after matches finish: check Claude's accuracy
+# Step 2 — after matches finish
 python wc_upset_predictor.py --results
 ```
 
 ```
-Scotland vs Brazil → 0-0  — Claude said Draw   ✅
-Bosnia vs Qatar    → 2-1  — Claude said Upset  ✅
-Morocco vs Haiti   → 3-0  — Claude said Win    ✅
+Claude's picks:
+PICK 1: Scotland vs Brazil | Draw | 54% | Scotland's shape can frustrate Brazil
+PICK 2: Bosnia vs Qatar    | Upset| 61% | Bosnia's quality edges Qatar
 
-Claude accuracy: 3/3 (100%)
+Accuracy: 2/2 (100%)
 ```
 
 ---
 
-## API Keys Needed
+### `portugal_tracker.py` — Live goal tracker + AI reaction (WC-B4)
+
+From the Short: **"King Ronaldo scored twice at 41. Python tracked every second 👑🇵🇹"**
+
+Needs `FD_KEY` + `ANTHROPIC_API_KEY` or `OPENAI_API_KEY`.
+
+Teaches:
+- `requests` — fetch live scores every 60 seconds
+- `datetime` — timestamp every goal the moment it happens
+- Claude / ChatGPT API — one-line AI reaction after each goal
+
+```bash
+python portugal_tracker.py
+```
+
+```
+21:06:01  portugal_tracker.py started — tracking Portugal
+21:06:01  Tracking: Portugal 0-0 Uzbekistan  [IN_PLAY]
+
+21:12:14  GOAL [6'] Portugal 1-0 Uzbekistan  21:12:14
+21:12:14  Claude: 41 years old. 6 World Cups. The King is back.
+
+21:45:33  GOAL [39'] Portugal 3-0 Uzbekistan  21:45:33
+21:45:33  Claude: SIU at 41. No one does it like King Ronaldo.
+
+22:51:00  FT: Portugal 5-0 Uzbekistan
+22:51:00  All saved to portugal.log
+```
+
+> Change `TARGET_TEAM = "Portugal"` to track any team in the tournament.
+
+---
+
+## API Keys
 
 | API | Cost | Link |
 |---|---|---|
 | football-data.org | Free forever | [Register here](https://www.football-data.org/client/register) |
 | Anthropic Claude | ~$0.01/run | [console.anthropic.com](https://console.anthropic.com) |
+| OpenAI ChatGPT | ~$0.01/run | [platform.openai.com](https://platform.openai.com) (optional) |
 
 ---
 
